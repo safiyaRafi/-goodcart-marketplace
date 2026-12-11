@@ -1,0 +1,6 @@
+{
+  "buildCommand": "python -m compileall -q api server.py feed_ingest.py",
+  "rewrites": [
+    { "source": "/(.*)", "destination": "/api/index" }
+  ]
+}
