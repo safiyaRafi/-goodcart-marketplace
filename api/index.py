@@ -9,7 +9,8 @@ from fastapi import FastAPI, Header, HTTPException
 from fastapi.responses import FileResponse
 
 ROOT = Path(__file__).resolve().parent.parent
-DB_PATH = Path(os.getenv("GOODCART_DATABASE_PATH", str(ROOT / "marketplace.db")))
+DEFAULT_DB_PATH = "/tmp/goodcart.db" if os.getenv("VERCEL") else str(ROOT / "marketplace.db")
+DB_PATH = Path(os.getenv("GOODCART_DATABASE_PATH", DEFAULT_DB_PATH))
 SCHEMA = ROOT / "schema.sql"
 
 app = FastAPI(title="GoodCart", docs_url=None, redoc_url=None)
