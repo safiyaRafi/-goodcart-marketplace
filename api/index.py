@@ -175,3 +175,8 @@ def payment_intent(payload: dict[str, Any], authorization: str | None = Header(d
 @app.get("/")
 def index() -> FileResponse:
     return FileResponse(ROOT / "index.html")
+
+
+@app.get("/{path:path}", include_in_schema=False)
+def serve_frontend(path: str) -> FileResponse:
+    return FileResponse(ROOT / "index.html")
